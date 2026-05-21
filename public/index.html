@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقييم التربص - محافظة الغابات لولاية مستغانم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --primary: #166534;
+  --primary-dark: #0f4f26;
+  --primary-light: #e8f5e9;
+  --primary-soft: #dcfce7;
+  --secondary: #22c55e;
+  --accent: #d4a017;
+  --accent-light: #fef3c7;
+  --bg: #f0f7f0;
+  --card-bg: #ffffff;
+  --text: #1a2e1a;
+  --text-secondary: #4a6b4a;
+  --text-muted: #8aa88a;
+  --border: #d0e0d0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 20px rgba(22,101,52,.08),0 2px 8px rgba(0,0,0,.04);
+  --shadow-lg: 0 10px 40px rgba(22,101,52,.12),0 4px 16px rgba(0,0,0,.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font-ar: 'Tajawal', 'Cairo', sans-serif;
+  --font-en: 'Inter', sans-serif;
+  --transition: .3s cubic-bezier(.4,0,.2,1);
+}
+
+html { scroll-behavior: smooth; }
+html[dir="rtl"] { font-family: var(--font-ar); }
+html[dir="ltr"] { font-family: var(--font-en); }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body.ltr { direction: ltr; }
+body.rtl { direction: rtl; }
+
+/* ===== ANIMATED BG ===== */
+.bg-pattern {
+  position: fixed; inset: 0; z-index: 0;
+  overflow: hidden; pointer-events: none;
+}
+.bg-pattern span {
+  position: absolute; border-radius: 50%;
+  animation: floatUp 20s ease-in-out infinite;
+}
+.bg-pattern span:nth-child(1) {
+  width: 500px; height: 500px; background: var(--primary);
+  opacity: .04; top: -200px; left: -150px; animation-delay: 0s;
+}
+.bg-pattern span:nth-child(2) {
+  width: 350px; height: 350px; background: var(--secondary);
+  opacity: .04; bottom: -100px; right: -100px; animation-delay: -7s;
+}
+.bg-pattern span:nth-child(3) {
+  width: 250px; height: 250px; background: var(--accent);
+  opacity: .04; top: 40%; left: 80%; animation-delay: -14s;
+}
+@keyframes floatUp {
+  0%,100% { transform: translateY(0) scale(1); }
+  33% { transform: translateY(-30px) scale(1.03); }
+  50% { transform: translateY(15px) scale(.97); }
+}
+
+/* ===== LAYOUT ===== */
+.page-wrapper { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 16px 16px 40px; }
+
+/* ===== ADMIN HEADER ===== */
+.admin-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px; margin-bottom: 20px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border-right: 4px solid var(--primary);
+  flex-wrap: wrap;
+}
+html[dir="ltr"] .admin-header { border-right: none; border-left: 4px solid var(--primary); }
+.admin-emblem {
+  width: 56px; height: 56px; flex-shrink: 0;
+  background: linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 26px;
+}
+.admin-info { flex: 1; min-width: 160px; }
+.admin-info .admin-title {
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  color: var(--primary); letter-spacing: .5px;
+  margin-bottom: 2px;
+}
+html[dir="rtl"] .admin-info .admin-title { letter-spacing: 0; }
+.admin-info .admin-name {
+  font-size: 18px; font-weight: 800;
+  color: var(--text); line-height: 1.3;
+}
+html[dir="rtl"] .admin-info .admin-name { font-size: 20px; }
+.admin-info .admin-sub {
+  font-size: 12px; color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.lang-switcher {
+  display: flex; gap: 4px;
+  background: var(--bg);
+  padding: 4px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.lang-btn {
+  border: none; background: transparent;
+  padding: 7px 14px; border-radius: var(--radius-xs);
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary); font-family: inherit;
+}
+.lang-btn:hover { color: var(--text); background: var(--primary-light); }
+.lang-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(22,101,52,.3); }
+.lang-btn .fa { margin-inline-end: 5px; font-size: 11px; }
+
+/* ===== HERO ===== */
+.hero {
+  text-align: center; padding: 28px 20px 24px;
+  background: linear-gradient(135deg,var(--card-bg),var(--primary-light));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+}
+.hero-icon {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 14px;
+  color: #fff; font-size: 26px;
+  box-shadow: 0 6px 20px rgba(22,101,52,.25);
+  animation: pulseIcon 3s ease-in-out infinite;
+}
+@keyframes pulseIcon {
+  0%,100% { transform: scale(1); box-shadow: 0 6px 20px rgba(22,101,52,.25); }
+  50% { transform: scale(1.05); box-shadow: 0 8px 30px rgba(22,101,52,.35); }
+}
+.hero h1 { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 6px; letter-spacing: -.3px; }
+html[dir="rtl"] .hero h1 { font-size: 26px; }
+.hero p { color: var(--text-secondary); font-size: 14px; max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+/* ===== PROGRESS ===== */
+.progress-wrap { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding: 4px 0; }
+.progress-track { flex: 1; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg,var(--primary),var(--secondary)); border-radius: 99px; transition: width .6s cubic-bezier(.4,0,.2,1); }
+.progress-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; min-width: 60px; text-align: center; }
+
+/* ===== FORM CARD ===== */
+.form-card { background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow-md); overflow: hidden; margin-bottom: 24px; }
+.form-card-header { padding: 16px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.form-card-header h2 { font-size: 16px; font-weight: 600; color: var(--text); }
+.form-card-header .fa { color: var(--primary); font-size: 18px; }
+.form-card-body { padding: 18px 24px 22px; }
+
+.section-title {
+  font-size: 14px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .5px; color: var(--primary); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title .fa { font-size: 13px; }
+html[dir="rtl"] .section-title { letter-spacing: 0; }
+
+/* ===== CRITERIA ===== */
+.criteria-list { display: flex; flex-direction: column; gap: 3px; }
+
+.criterion-item {
+  padding: 11px 14px; border-radius: var(--radius-sm);
+  transition: var(--transition); border: 1px solid transparent;
+}
+.criterion-item:hover { background: #f8fcf8; border-color: var(--border); }
+
+.criterion-label {
+  font-size: 14px; font-weight: 500; color: var(--text);
+  margin-bottom: 7px; display: flex; align-items: center; gap: 8px;
+}
+.criterion-label .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px;
+  background: var(--primary-light); color: var(--primary);
+  font-size: 11px; font-weight: 700; border-radius: 50%; flex-shrink: 0;
+}
+
+.rating-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.rating-opt { position: relative; flex: 1; min-width: 60px; }
+.rating-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.rating-opt label {
+  display: flex; align-items: center; justify-content: center;
+  gap: 4px; padding: 7px 6px;
+  font-size: 12px; font-weight: 500;
+  border-radius: var(--radius-xs); border: 1.5px solid var(--border);
+  cursor: pointer; transition: var(--transition);
+  color: var(--text-secondary); background: var(--card-bg);
+  text-align: center; line-height: 1.3; user-select: none;
+}
+.rating-opt label .fa { font-size: 11px; }
+.rating-opt input:checked + label { color: #fff; border-color: transparent; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.rating-opt[data-value="4"] input:checked + label { background: #166534; }
+.rating-opt[data-value="3"] input:checked + label { background: #22c55e; color: #0f4f26; }
+.rating-opt[data-value="2"] input:checked + label { background: #d4a017; }
+.rating-opt[data-value="1"] input:checked + label { background: #b91c1c; }
+.rating-opt input:checked + label .fa { color: inherit; }
+
+/* ===== YES/NO ===== */
+.yesno-group { display: flex; gap: 12px; margin-top: 4px; }
+.yesno-opt { position: relative; }
+.yesno-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.yesno-opt label {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 22px; font-size: 14px; font-weight: 600;
+  border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  cursor: pointer; transition: var(--transition);
+  color: var(--text-secondary); background: var(--card-bg);
+}
+.yesno-opt label .fa { font-size: 16px; }
+.yesno-opt input:checked + label { color: #fff; border-color: transparent; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.yesno-opt.yes input:checked + label { background: var(--primary); }
+.yesno-opt.no input:checked + label { background: #b91c1c; }
+
+/* ===== TEXTAREA ===== */
+.textarea-wrap { margin-top: 4px; }
+.textarea-wrap textarea {
+  width: 100%; padding: 14px 16px; font-size: 14px; font-family: inherit;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  resize: vertical; min-height: 100px;
+  transition: var(--transition); color: var(--text);
+  background: var(--card-bg); outline: none;
+}
+.textarea-wrap textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(22,101,52,.12); }
+.textarea-wrap textarea::placeholder { color: var(--text-muted); }
+html[dir="rtl"] .textarea-wrap textarea { text-align: right; }
+
+/* ===== SUBMIT ===== */
+.submit-wrap { padding: 18px 24px 22px; border-top: 1px solid var(--border); text-align: center; }
+.submit-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 15px 48px; font-size: 16px; font-weight: 700; font-family: inherit;
+  border: none; border-radius: var(--radius-sm);
+  background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color: #fff; cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(22,101,52,.3); letter-spacing: .3px;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(22,101,52,.4); }
+.submit-btn:active { transform: translateY(0); }
+.submit-btn .fa { font-size: 18px; transition: var(--transition); }
+.submit-btn:disabled { opacity: .6; cursor: not-allowed; transform: none !important; }
+.submit-btn.loading .fa-spinner { animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== THANK YOU ===== */
+.thankyou { display: none; text-align: center; padding: 50px 30px; }
+.thankyou.show { display: block; animation: fadeUp .6s ease; }
+.form-content.hide { display: none; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.thankyou-icon {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 18px; color: #fff; font-size: 36px;
+  box-shadow: 0 8px 24px rgba(22,101,52,.3);
+  animation: thankyouBounce .8s ease;
+}
+@keyframes thankyouBounce {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+.thankyou h2 { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.thankyou p { color: var(--text-secondary); font-size: 15px; max-width: 440px; margin: 0 auto 24px; }
+.thankyou .new-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; font-size: 14px; font-weight: 600; font-family: inherit;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card-bg); color: var(--text-secondary); cursor: pointer;
+  transition: var(--transition);
+}
+.thankyou .new-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+
+/* ===== QR SECTION ===== */
+.qr-section {
+  text-align: center; padding: 20px;
+  background: var(--card-bg); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); margin-bottom: 20px;
+  border: 1px solid var(--border);
+}
+.qr-section p { font-size: 13px; color: var(--text-secondary); }
+.qr-section .fa-qrcode { color: var(--primary); font-size: 20px; margin-bottom: 6px; }
+
+/* ===== FOOTER ===== */
+.footer { text-align: center; padding: 16px 0; color: var(--text-muted); font-size: 12px; }
+.footer .fa { color: var(--primary); }
+.footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.footer a:hover { text-decoration: underline; }
+
+/* ===== TOAST ===== */
+.toast-container {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 9999; pointer-events: none;
+}
+html[dir="rtl"] .toast-container { left: auto; right: 50%; transform: translateX(50%); }
+.toast {
+  pointer-events: auto; padding: 14px 24px; border-radius: var(--radius-sm);
+  font-size: 14px; font-weight: 500; box-shadow: var(--shadow-lg);
+  margin-bottom: 10px; animation: toastIn .4s ease;
+  display: flex; align-items: center; gap: 10px;
+}
+.toast.success { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+.toast.error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.toast .fa { font-size: 16px; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+.toast.out { animation: toastOut .3s ease forwards; }
+@keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .page-wrapper { padding: 10px 8px 32px; }
+  .hero { padding: 20px 14px 18px; }
+  .hero h1 { font-size: 18px; }
+  html[dir="rtl"] .hero h1 { font-size: 20px; }
+  .hero p { font-size: 13px; }
+  .form-card-body { padding: 12px 12px 16px; }
+  .form-card-header { padding: 12px 14px; }
+  .submit-wrap { padding: 14px 14px 16px; }
+  .submit-btn { width: 100%; padding: 14px 24px; font-size: 15px; }
+  .rating-group { gap: 4px; }
+  .rating-opt { min-width: 46px; }
+  .rating-opt label { font-size: 10px; padding: 5px 3px; }
+  .rating-opt label .fa { display: none; }
+  .criterion-item { padding: 9px 8px; }
+  .admin-header { padding: 12px 14px; }
+  .admin-info .admin-name { font-size: 15px; }
+  html[dir="rtl"] .admin-info .admin-name { font-size: 17px; }
+  .admin-info .admin-title { font-size: 11px; }
+  .lang-switcher { align-self: stretch; }
+  .lang-btn { flex: 1; text-align: center; padding: 6px 8px; font-size: 12px; }
+  .yesno-group { gap: 8px; }
+  .yesno-opt label { padding: 10px 16px; font-size: 13px; }
+  .progress-wrap { gap: 10px; }
+  .progress-label { font-size: 11px; min-width: 48px; }
+}
+
+@media (max-width: 400px) {
+  .rating-opt label { font-size: 9px; padding: 4px 2px; }
+  .rating-opt { min-width: 38px; }
+  .hero-icon { width: 48px; height: 48px; font-size: 20px; }
+  .admin-emblem { width: 44px; height: 44px; font-size: 20px; }
+}
+
+@media print { .bg-pattern, .lang-switcher, .submit-wrap, .progress-wrap, .qr-section { display: none; } .form-card { box-shadow: none; border: 1px solid #ddd; } }
+</style>
+</head>
+<body class="rtl">
+
+<div class="bg-pattern"><span></span><span></span><span></span></div>
+<div class="toast-container" id="toastContainer"></div>
+
+<div class="page-wrapper">
+
+  <!-- ADMIN HEADER -->
+  <div class="admin-header">
+    <div class="admin-emblem"><i class="fas fa-tree"></i></div>
+    <div class="admin-info">
+      <div class="admin-title" id="adminTitle">République Algérienne Démocratique et Populaire</div>
+      <div class="admin-name" id="adminName">محافظة الغابات لولاية مستغانم</div>
+      <div class="admin-sub" id="adminSub">Conservation des Forêts de la Wilaya de Mostaganem</div>
+    </div>
+    <div class="lang-switcher">
+      <button class="lang-btn active" data-lang="ar"><i class="fas fa-globe"></i> العربية</button>
+      <button class="lang-btn" data-lang="fr"><i class="fas fa-globe"></i> Français</button>
+      <button class="lang-btn" data-lang="en"><i class="fas fa-globe"></i> English</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-icon"><i class="fas fa-clipboard-check"></i></div>
+    <h1 id="heroTitle">استبيان تقييم تجربة التربص</h1>
+    <p id="heroDesc">يهدف هذا الاستبيان إلى قياس مدى رضاكم عن تجربة التربص بمحافظة الغابات. رأيكم مهم لتطوير وتحسين جودة التربصات المستقبلية.</p>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <span style="font-size:13px;color:var(--text-muted);"><i class="fas fa-chart-simple"></i></span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-label" id="progressLabel">0%</span>
+  </div>
+
+  <!-- QR SECTION -->
+  <div class="qr-section">
+    <div class="fa fa-qrcode" style="font-size:24px;color:var(--primary);margin-bottom:4px;"></div>
+    <p id="qrText">امسح رمز QR للوصول السريع إلى الاستبيان — محافظة الغابات لولاية مستغانم</p>
+  </div>
+
+  <!-- MAIN FORM -->
+  <div class="form-card" id="mainFormCard">
+
+    <div class="form-content" id="formContent">
+      <div class="form-card-header">
+        <i class="fas fa-star"></i>
+        <h2 id="formTitle">معايير التقييم</h2>
+      </div>
+      <div class="form-card-body">
+
+        <!-- CRITERIA -->
+        <div class="criterion-section">
+          <div class="section-title"><i class="fas fa-list-check"></i> <span id="criteriaSectionTitle">معايير التقييم</span></div>
+          <div class="criteria-list" id="criteriaList"></div>
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:18px 0;"></div>
+
+        <!-- YES/NO -->
+        <div class="criterion-section">
+          <div class="section-title"><i class="fas fa-question-circle"></i> <span id="recommendTitle">التوصية</span></div>
+          <p style="font-size:14px;color:var(--text);font-weight:500;margin-bottom:6px;" id="recommendLabel">هل توصي بهذا التربص لطلبة آخرين؟</p>
+          <div class="yesno-group">
+            <div class="yesno-opt yes">
+              <input type="radio" name="recommend" id="recYes" value="yes">
+              <label for="recYes"><i class="fas fa-check-circle"></i> <span id="recYesLabel">نعم</span></label>
+            </div>
+            <div class="yesno-opt no">
+              <input type="radio" name="recommend" id="recNo" value="no">
+              <label for="recNo"><i class="fas fa-times-circle"></i> <span id="recNoLabel">لا</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:1px;background:var(--border);margin:18px 0;"></div>
+
+        <!-- REMARKS -->
+        <div class="criterion-section">
+          <div class="section-title"><i class="fas fa-pen"></i> <span id="remarksTitle">ملاحظات</span></div>
+          <p style="font-size:14px;color:var(--text-secondary);margin-bottom:6px;" id="remarksLabel">هل لديك أي ملاحظات أو اقتراحات لإثراء تجربة التربص؟</p>
+          <div class="textarea-wrap">
+            <textarea id="remarksText" placeholder="..." style="font-family:inherit;"></textarea>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="submit-wrap">
+        <button class="submit-btn" id="submitBtn" onclick="submitForm()">
+          <i class="fas fa-paper-plane"></i>
+          <span id="submitLabel">إرسال التقييم</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- THANK YOU -->
+    <div class="thankyou" id="thankyou">
+      <div class="thankyou-icon"><i class="fas fa-check"></i></div>
+      <h2 id="thankTitle">شكرًا جزيلاً لك!</h2>
+      <p id="thankDesc">تم استلام تقييمك بنجاح. رأيك مهم جدًا لنا وسيساعدنا على تحسين جودة التربصات المستقبلية.<br>محافظة الغابات لولاية مستغانم</p>
+      <button class="new-btn" onclick="resetForm()" id="newEvalBtn"><i class="fas fa-plus"></i> <span>تقييم جديد</span></button>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <i class="fas fa-tree"></i>
+    <span id="footerText">محافظة الغابات لولاية مستغانم — Conservation des Forêts de Mostaganem — جميع الحقوق محفوظة</span>
+  </div>
+</div>
+
+<script>
+const CRITERIA = [
+  { id: 'c1', ar: 'الاستقبال والاندماج داخل المصلحة', fr: 'Accueil et intégration au sein du service', en: 'Welcome and integration within the department' },
+  { id: 'c2', ar: 'جودة التأطير والمتابعة', fr: 'Qualité de l\'encadrement et du suivi', en: 'Quality of supervision and follow-up' },
+  { id: 'c3', ar: 'وضوح أهداف التربص', fr: 'Clarté des objectifs du stage', en: 'Clarity of internship objectives' },
+  { id: 'c4', ar: 'مدى ملاءمة المهام الموكلة', fr: 'Pertinence des tâches confiées', en: 'Relevance of assigned tasks' },
+  { id: 'c5', ar: 'جودة تنظيم العمل', fr: 'Qualité de l\'organisation du travail', en: 'Quality of work organization' },
+  { id: 'c6', ar: 'جودة التواصل داخل المؤسسة', fr: 'Qualité de la communication au sein de l\'établissement', en: 'Quality of communication within the institution' },
+  { id: 'c7', ar: 'مناخ العمل داخل المؤسسة', fr: 'Climat de travail au sein de l\'établissement', en: 'Work climate within the institution' },
+  { id: 'c8', ar: 'توفر الوسائل والإمكانيات اللازمة', fr: 'Disponibilité des moyens et ressources nécessaires', en: 'Availability of necessary means and resources' },
+  { id: 'c9', ar: 'روح التعاون والتعامل المهني', fr: 'Esprit de coopération et professionnalisme', en: 'Cooperation spirit and professional conduct' },
+  { id: 'c10', ar: 'مساهمة التربص في تطوير المهارات المهنية', fr: 'Contribution du stage au développement des compétences professionnelles', en: 'Contribution of the internship to professional skills development' },
+  { id: 'c11', ar: 'مدى توافق التربص مع التخصص الدراسي', fr: 'Adéquation du stage avec la spécialité d\'étude', en: 'Alignment of internship with field of study' },
+  { id: 'c12', ar: 'مستوى الرضا العام عن التربص', fr: 'Niveau de satisfaction générale du stage', en: 'Overall satisfaction level with the internship' },
+];
+
+const RATING_LABELS = {
+  ar: ['غير راض', 'محايد', 'راض', 'راض جدًا'],
+  fr: ['Insatisfait', 'Neutre', 'Satisfait', 'Très satisfait'],
+  en: ['Dissatisfied', 'Neutral', 'Satisfied', 'Very satisfied'],
+};
+const RATING_ICONS = ['fa-face-frown', 'fa-face-meh', 'fa-face-smile', 'fa-face-grin-stars'];
+
+const TRANSLATIONS = {
+  ar: {
+    adminTitle: 'الجمهورية الجزائرية الديمقراطية الشعبية',
+    adminSub: 'محافظة الغابات لولاية مستغانم',
+    heroTitle: 'استبيان تقييم تجربة التربص',
+    heroDesc: 'يهدف هذا الاستبيان إلى قياس مدى رضاكم عن تجربة التربص بمحافظة الغابات. رأيكم مهم لتطوير وتحسين جودة التربصات المستقبلية.',
+    formTitle: 'معايير التقييم',
+    criteriaSectionTitle: 'معايير التقييم',
+    recommendTitle: 'التوصية',
+    recommendLabel: 'هل توصي بهذا التربص لطلبة آخرين؟',
+    recYesLabel: 'نعم',
+    recNoLabel: 'لا',
+    remarksTitle: 'ملاحظات',
+    remarksLabel: 'هل لديك أي ملاحظات أو اقتراحات لإثراء تجربة التربص؟',
+    remarksPlaceholder: 'اكتب ملاحظاتك أو اقتراحاتك هنا...',
+    submitLabel: 'إرسال التقييم',
+    submittingLabel: 'جارٍ الإرسال...',
+    thankTitle: 'شكرًا جزيلاً لك!',
+    thankDesc: 'تم استلام تقييمك بنجاح. رأيك مهم جدًا لنا وسيساعدنا على تحسين جودة التربصات المستقبلية.<br>محافظة الغابات لولاية مستغانم',
+    newEvalBtn: 'تقييم جديد',
+    qrText: 'امسح رمز QR للوصول السريع إلى الاستبيان — محافظة الغابات لولاية مستغانم',
+    footerText: 'محافظة الغابات لولاية مستغانم — جميع الحقوق محفوظة',
+    progressLabel: 'مكتمل',
+    toastSuccess: 'تم إرسال التقييم بنجاح!',
+    toastError: 'يرجى الإجابة على جميع الأسئلة قبل الإرسال.',
+    toastNetwork: 'حدث خطأ في الاتصال بالخادم. يرجى المحاولة مرة أخرى.',
+  },
+  fr: {
+    adminTitle: 'République Algérienne Démocratique et Populaire',
+    adminSub: 'Conservation des Forêts de la Wilaya de Mostaganem',
+    heroTitle: "Questionnaire d'évaluation du stage",
+    heroDesc: "Ce questionnaire vise à mesurer votre satisfaction concernant votre stage à la Conservation des Forêts. Votre avis est essentiel pour améliorer la qualité des futurs stages.",
+    formTitle: "Critères d'évaluation",
+    criteriaSectionTitle: "Critères d'évaluation",
+    recommendTitle: 'Recommandation',
+    recommendLabel: 'Recommanderiez-vous ce stage à d\'autres étudiants ?',
+    recYesLabel: 'Oui',
+    recNoLabel: 'Non',
+    remarksTitle: 'Remarques',
+    remarksLabel: 'Avez-vous des remarques ou suggestions pour améliorer l\'expérience du stage ?',
+    remarksPlaceholder: 'Écrivez vos remarques ou suggestions ici...',
+    submitLabel: "Envoyer l'évaluation",
+    submittingLabel: 'Envoi en cours...',
+    thankTitle: 'Merci infiniment !',
+    thankDesc: "Votre évaluation a été reçue avec succès. Votre avis est très important pour nous et nous aidera à améliorer la qualité des futurs stages.<br>Conservation des Forêts de Mostaganem",
+    newEvalBtn: 'Nouvelle évaluation',
+    qrText: 'Scannez le QR Code pour accéder au questionnaire — Conservation des Forêts de Mostaganem',
+    footerText: 'Conservation des Forêts de la Wilaya de Mostaganem — Tous droits réservés',
+    progressLabel: 'complété',
+    toastSuccess: 'Évaluation envoyée avec succès !',
+    toastError: 'Veuillez répondre à toutes les questions avant d\'envoyer.',
+    toastNetwork: 'Erreur de connexion au serveur. Veuillez réessayer.',
+  },
+  en: {
+    adminTitle: "People's Democratic Republic of Algeria",
+    adminSub: 'Forest Conservation Department of Mostaganem',
+    heroTitle: 'Internship Experience Evaluation Survey',
+    heroDesc: 'This survey aims to measure your satisfaction with your internship at the Forest Conservation Department. Your opinion is essential to improve the quality of future internships.',
+    formTitle: 'Evaluation Criteria',
+    criteriaSectionTitle: 'Evaluation Criteria',
+    recommendTitle: 'Recommendation',
+    recommendLabel: 'Would you recommend this internship to other students?',
+    recYesLabel: 'Yes',
+    recNoLabel: 'No',
+    remarksTitle: 'Remarks',
+    remarksLabel: 'Do you have any remarks or suggestions to enrich the internship experience?',
+    remarksPlaceholder: 'Write your remarks or suggestions here...',
+    submitLabel: 'Submit Evaluation',
+    submittingLabel: 'Submitting...',
+    thankTitle: 'Thank you very much!',
+    thankDesc: 'Your evaluation has been received successfully. Your opinion matters to us and will help us improve the quality of future internships.<br>Forest Conservation Department of Mostaganem',
+    newEvalBtn: 'New Evaluation',
+    qrText: 'Scan QR Code to access the survey — Forest Conservation Department of Mostaganem',
+    footerText: 'Forest Conservation Department of Mostaganem — All rights reserved',
+    progressLabel: 'completed',
+    toastSuccess: 'Evaluation submitted successfully!',
+    toastError: 'Please answer all questions before submitting.',
+    toastNetwork: 'Connection error. Please try again.',
+  }
+};
+
+let currentLang = 'ar';
+
+function renderCriteria(lang) {
+  const list = document.getElementById('criteriaList');
+  list.innerHTML = '';
+  const labels = RATING_LABELS[lang];
+  CRITERIA.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'criterion-item';
+    const labelDiv = document.createElement('div');
+    labelDiv.className = 'criterion-label';
+    labelDiv.innerHTML = '<span class="num">' + (idx + 1) + '</span> ' + c[lang];
+    const group = document.createElement('div');
+    group.className = 'rating-group';
+    labels.forEach((lbl, ri) => {
+      const val = ri + 1;
+      const opt = document.createElement('div');
+      opt.className = 'rating-opt';
+      opt.dataset.value = val;
+      const id = c.id + '_' + val;
+      opt.innerHTML = '<input type="radio" name="' + c.id + '" id="' + id + '" value="' + val + '" onchange="updateProgress()"><label for="' + id + '"><i class="fas ' + RATING_ICONS[ri] + '"></i> ' + lbl + '</label>';
+      group.appendChild(opt);
+    });
+    div.appendChild(labelDiv);
+    div.appendChild(group);
+    list.appendChild(div);
+  });
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  const t = TRANSLATIONS[lang];
+  const html = document.documentElement;
+  const body = document.body;
+  if (lang === 'ar') { html.dir = 'rtl'; html.lang = 'ar'; body.className = 'rtl'; }
+  else { html.dir = 'ltr'; html.lang = lang; body.className = 'ltr'; }
+  document.getElementById('adminTitle').textContent = t.adminTitle;
+  document.getElementById('adminSub').textContent = t.adminSub;
+  document.getElementById('heroTitle').textContent = t.heroTitle;
+  document.getElementById('heroDesc').textContent = t.heroDesc;
+  document.getElementById('formTitle').textContent = t.formTitle;
+  document.getElementById('criteriaSectionTitle').textContent = t.criteriaSectionTitle;
+  document.getElementById('recommendTitle').textContent = t.recommendTitle;
+  document.getElementById('recommendLabel').textContent = t.recommendLabel;
+  document.getElementById('recYesLabel').textContent = t.recYesLabel;
+  document.getElementById('recNoLabel').textContent = t.recNoLabel;
+  document.getElementById('remarksTitle').textContent = t.remarksTitle;
+  document.getElementById('remarksLabel').textContent = t.remarksLabel;
+  document.getElementById('remarksText').placeholder = t.remarksPlaceholder;
+  document.getElementById('submitLabel').textContent = t.submitLabel;
+  document.getElementById('thankTitle').textContent = t.thankTitle;
+  document.getElementById('thankDesc').innerHTML = t.thankDesc;
+  document.querySelector('#newEvalBtn span').textContent = t.newEvalBtn;
+  document.getElementById('qrText').textContent = t.qrText;
+  document.getElementById('footerText').textContent = t.footerText;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  renderCriteria(lang);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+});
+
+function updateProgress() {
+  let answered = 0;
+  CRITERIA.forEach(c => { if (document.querySelector('input[name="' + c.id + '"]:checked')) answered++; });
+  if (document.querySelector('input[name="recommend"]:checked')) answered++;
+  const total = CRITERIA.length + 1;
+  const pct = Math.round((answered / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% ' + TRANSLATIONS[currentLang].progressLabel;
+}
+
+function showToast(message, type) {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast ' + type;
+  toast.innerHTML = '<i class="fas ' + (type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle') + '"></i> ' + message;
+  container.appendChild(toast);
+  setTimeout(() => { toast.classList.add('out'); setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+async function submitForm() {
+  const t = TRANSLATIONS[currentLang];
+  let allFilled = true;
+  CRITERIA.forEach(c => { if (!document.querySelector('input[name="' + c.id + '"]:checked')) allFilled = false; });
+  if (!document.querySelector('input[name="recommend"]:checked')) allFilled = false;
+  if (!allFilled) { showToast(t.toastError, 'error'); return; }
+
+  const data = {};
+  CRITERIA.forEach(c => { data[c.id] = parseInt(document.querySelector('input[name="' + c.id + '"]:checked').value); });
+  data.recommend = document.querySelector('input[name="recommend"]:checked').value;
+  data.remarks = document.getElementById('remarksText').value.trim();
+  data.lang = currentLang;
+
+  const btn = document.getElementById('submitBtn');
+  const submitSpan = document.getElementById('submitLabel');
+  btn.classList.add('loading'); btn.disabled = true;
+  submitSpan.textContent = t.submittingLabel;
+  btn.querySelector('.fa-paper-plane').className = 'fas fa-spinner';
+
+  try {
+    const res = await fetch('/api/evaluations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    btn.classList.remove('loading'); btn.disabled = false;
+    submitSpan.textContent = t.submitLabel;
+    btn.querySelector('.fa-spinner').className = 'fas fa-paper-plane';
+    document.getElementById('formContent').classList.add('hide');
+    document.getElementById('thankyou').classList.add('show');
+    showToast(t.toastSuccess);
+  } catch (err) {
+    btn.classList.remove('loading'); btn.disabled = false;
+    submitSpan.textContent = t.submitLabel;
+    btn.querySelector('.fa-spinner').className = 'fas fa-paper-plane';
+    showToast(t.toastNetwork, 'error');
+    console.error('Submit error:', err);
+  }
+}
+
+function resetForm() {
+  document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+  document.getElementById('remarksText').value = '';
+  document.getElementById('formContent').classList.remove('hide');
+  document.getElementById('thankyou').classList.remove('show');
+  updateProgress();
+}
+
+applyLang('ar');
+updateProgress();
+</script>
+</body>
+</html>

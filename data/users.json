@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "username": "conservateur",
+    "password": "90e7e8d8f7e46b32633ec757662f9d8a4f12e19ac1ec133cbe3153051156d131",
+    "role": "conservateur",
+    "label": "Conservateur"
+  },
+  {
+    "id": 2,
+    "username": "admin",
+    "password": "b8b8eb83374c0bf3b1c3224159f6119dbfff1b7ed6dfecdd80d4e8a895790a34",
+    "role": "admin",
+    "label": "Administrateur"
+  },
+  {
+    "id": 3,
+    "username": "superviseur",
+    "password": "4fa5c6a9cbc417f39a65f18659bb376dc48a457c3a75c2544e7baa289b7c7a3e",
+    "role": "superviseur",
+    "label": "Superviseur"
+  }
+]
