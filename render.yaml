@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: feedback-form-fcm
+    env: node
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
+    disk:
+      name: data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
