@@ -8,6 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -351,7 +352,11 @@ tr:last-child td { border-bottom: none; }
 </div>
 
 <script>
-const STORAGE_KEY = 'forest_eval_token';
+// --- CONFIG SUPABASE (remplacer avec vos vraies clés) ---
+const SUPABASE_URL = 'https://votre-projet.supabase.co';
+const SUPABASE_ANON_KEY = 'votre-anon-key';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const CRITERIA = [
   { id: 'c1', ar: 'الاستقبال والاندماج', fr: 'Accueil et intégration', en: 'Welcome & integration' },
   { id: 'c2', ar: 'جودة التأطير والمتابعة', fr: 'Qualité encadrement', en: 'Supervision quality' },
@@ -368,39 +373,17 @@ const CRITERIA = [
 ];
 const RATING_COLORS = ['#166534', '#22c55e', '#d4a017', '#dc2626'];
 
-let currentUser = null;
 let allData = [];
 let criteriaChart = null, distChart = null, recChart = null;
 
-// ===== API HELPERS =====
-function getToken() { return localStorage.getItem(STORAGE_KEY); }
-
-function setToken(t) {
-  if (t) localStorage.setItem(STORAGE_KEY, t);
-  else localStorage.removeItem(STORAGE_KEY);
-}
-
-async function api(url, options = {}) {
-  const token = getToken();
-  const headers = { 'Content-Type': 'application/json', ...options.headers };
-  if (token) headers['Authorization'] = 'Bearer ' + token;
-  const res = await fetch(url, { ...options, headers });
-  if (res.status === 401 && url !== '/api/auth/login') {
-    setToken(null);
-    showLogin();
-    throw new Error('Session expirée');
-  }
-  return res;
-}
-
 // ===== LOGIN =====
 async function login() {
-  const u = document.getElementById('username').value.trim();
+  const email = document.getElementById('username').value.trim();
   const p = document.getElementById('password').value.trim();
   const err = document.getElementById('loginError');
   const btn = document.getElementById('loginBtn');
-  if (!u || !p) {
-    err.querySelector('span').textContent = 'Veuillez saisir un identifiant et un mot de passe.';
+  if (!email || !p) {
+    err.querySelector('span').textContent = 'Veuillez saisir un email et un mot de passe.';
     err.classList.add('show'); return;
   }
   err.classList.remove('show');
@@ -409,24 +392,14 @@ async function login() {
   btn.disabled = true;
 
   try {
-    const res = await api('/api/auth/login', {
-      method: 'POST',
-      body: JSON.stringify({ username: u, password: p }),
-    });
-    if (!res.ok) throw new Error('Identifiants incorrects');
-    const data = await res.json();
-    setToken(data.token);
-    currentUser = data.user;
-    document.getElementById('userDisplay').textContent = data.user.label;
-    const roleEl = document.getElementById('roleDisplay');
-    roleEl.textContent = data.user.role;
-    roleEl.style.display = 'inline-block';
-    roleEl.className = 'role-badge ' + data.user.role;
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password: p });
+    if (error) throw error;
+    document.getElementById('userDisplay').textContent = email.split('@')[0];
     document.getElementById('loginOverlay').classList.add('hidden');
     document.getElementById('dashboard').classList.add('show');
     fetchAndRender();
   } catch (e) {
-    err.querySelector('span').textContent = e.message || 'Erreur de connexion au serveur';
+    err.querySelector('span').textContent = e.message || 'Identifiants incorrects';
     err.classList.add('show');
   }
   btn.querySelector('.fa-spinner').className = 'fas fa-right-to-bracket';
@@ -440,9 +413,8 @@ function showLogin() {
   document.getElementById('password').value = '';
 }
 
-function logout() {
-  setToken(null);
-  currentUser = null;
+async function logout() {
+  await supabase.auth.signOut();
   showLogin();
 }
 
@@ -450,10 +422,11 @@ function logout() {
 async function fetchAndRender() {
   try {
     const lang = document.getElementById('langFilter').value;
-    const res = await api('/api/evaluations?lang=' + lang);
-    if (!res.ok) throw new Error('Erreur réseau');
-    const json = await res.json();
-    allData = json.data || [];
+    let query = supabase.from('evaluations').select('*').order('created_at', { ascending: false });
+    if (lang !== 'all') query = query.eq('lang', lang);
+    const { data, error } = await query;
+    if (error) throw error;
+    allData = data || [];
     renderStats();
     renderTable();
     renderCharts();
@@ -589,12 +562,8 @@ async function clearAll() {
   if (allData.length === 0) return;
   if (!confirm('Êtes-vous sûr de vouloir supprimer toutes les évaluations ? Cette action est irréversible.')) return;
   try {
-    const res = await api('/api/evaluations', { method: 'DELETE' });
-    if (!res.ok) {
-      const err = await res.json();
-      alert(err.error || 'Action non autorisée');
-      return;
-    }
+    const { error } = await supabase.from('evaluations').delete().neq('id', '0');
+    if (error) throw error;
     fetchAndRender();
   } catch (e) {
     alert('Erreur lors de la suppression');
@@ -608,24 +577,12 @@ setInterval(() => {
 
 // ===== AUTO-LOGIN CHECK =====
 async function tryAutoLogin() {
-  const token = getToken();
-  if (!token) return;
-  try {
-    const res = await api('/api/auth/verify');
-    if (!res.ok) throw new Error('Token invalide');
-    const data = await res.json();
-    currentUser = data.user;
-    document.getElementById('userDisplay').textContent = data.user.label;
-    const roleEl = document.getElementById('roleDisplay');
-    roleEl.textContent = data.user.role;
-    roleEl.style.display = 'inline-block';
-    roleEl.className = 'role-badge ' + data.user.role;
-    document.getElementById('loginOverlay').classList.add('hidden');
-    document.getElementById('dashboard').classList.add('show');
-    fetchAndRender();
-  } catch {
-    setToken(null);
-  }
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return;
+  document.getElementById('userDisplay').textContent = session.user.email.split('@')[0];
+  document.getElementById('loginOverlay').classList.add('hidden');
+  document.getElementById('dashboard').classList.add('show');
+  fetchAndRender();
 }
 
 tryAutoLogin();

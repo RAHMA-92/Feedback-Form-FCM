@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -489,6 +490,11 @@ html[dir="rtl"] .toast-container { left: auto; right: 50%; transform: translateX
 </div>
 
 <script>
+// --- CONFIG SUPABASE (remplacer avec vos vraies clés) ---
+const SUPABASE_URL = 'https://votre-projet.supabase.co';
+const SUPABASE_ANON_KEY = 'votre-anon-key';
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
 const CRITERIA = [
   { id: 'c1', ar: 'الاستقبال والاندماج داخل المصلحة', fr: 'Accueil et intégration au sein du service', en: 'Welcome and integration within the department' },
   { id: 'c2', ar: 'جودة التأطير والمتابعة', fr: 'Qualité de l\'encadrement et du suivi', en: 'Quality of supervision and follow-up' },
@@ -694,12 +700,8 @@ async function submitForm() {
   btn.querySelector('.fa-paper-plane').className = 'fas fa-spinner';
 
   try {
-    const res = await fetch('/api/evaluations', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data),
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const { error } = await supabase.from('evaluations').insert([data]);
+    if (error) throw error;
     btn.classList.remove('loading'); btn.disabled = false;
     submitSpan.textContent = t.submitLabel;
     btn.querySelector('.fa-spinner').className = 'fas fa-paper-plane';
